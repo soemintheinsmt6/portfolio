@@ -1,0 +1,40 @@
+# Soe Min Thein — Mobile Engineer
+
+> Mobile Engineer building products people keep using. Seven years shipping iOS and Flutter apps — e-commerce, streaming, and enterprise systems that quietly replace a company's spreadsheets. Currently Mobile Developer at Mega Z. Open to full-time roles and freelance work.
+
+Most of the work is enterprise mobile, where architecture decisions compound every sprint: clean architecture, repository patterns and real test coverage, with code kept simple enough that the next person can move fast in it. Works across Swift, UIKit, SwiftUI and Flutter, and has taken products the whole way — from an empty repo to CI pipelines, store review and maintenance. Uses AI-assisted development for the mechanical work and reviews its output like any pull request; architecture decisions are never delegated to it.
+
+Focus: Flutter, iOS, ERP systems, AI-assisted development. Platforms shipped: iOS, Android, desktop (Windows and macOS) and Android TV.
+
+## Portfolio
+
+- [Portfolio home](https://soeminthein.vercel.app/): selected work, approach, experience, skills and credentials
+- [Skills](https://soeminthein.vercel.app/skills): languages, frameworks, tools and practices
+- [Certifications](https://soeminthein.vercel.app/certificates): all certifications, filterable by category
+
+## Projects
+
+- [GCK](https://apps.apple.com/us/app/gck/id6762456506) (Cross-platform, 2026): production ERP unifying admin, shareholders, sales and warehouse into one role-based platform, replacing spreadsheets with audited finance reporting, voucher pipelines and live inventory. Flutter, clean architecture, phone, tablet and desktop. Also on [Google Play](https://play.google.com/store/apps/details?id=com.trading.gck).
+- [Fight Zone](https://apps.apple.com/us/app/fight-zone-fitness/id6803832741) (iOS & Android, 2026): gym app with class schedules, a technique video library and package purchases, kept current over WebSocket with push notifications, on phone and tablet. Flutter, Bloc. Also on [APKPure](https://apkpure.com/p/com.play.fight_zone).
+- [Breakthrough Myanmar](https://apps.apple.com/us/app/breakthrough-myanmar/id6814717971) (iOS & Android, 2026): learning app for Breakthrough Leadership Academy — course discovery, progress tracking and a resource library, with Vimeo and YouTube lessons downloadable for offline study. Flutter, Bloc, clean architecture, Drift (SQLite).
+- Mobile Service Manager (Windows & macOS, 2025): desktop service management for mobile repair centres — job tracking, technician performance, revenue analytics and PDF/Excel exports. Flutter Desktop, MVVM, ObjectBox, GitHub Actions. Not publicly listed.
+- [Tmovies](https://play.google.com/store/apps/details?id=com.thebillionaire.movie_server) (Mobile & TV, 2024–2025): streaming app with offline downloads, picture-in-picture and a custom player, shipped to Android, iOS and Android TV from one codebase. Flutter, platform method channels.
+- [Mega Z ERP](https://apps.apple.com/us/app/megaeasez-hr/id6758825547) (Enterprise, 2023–present): four connected apps — HR, Kitchen, Waiter and Customer — kept in sync over WebSocket so a live hospitality floor sees the same order at the same moment. Flutter, Riverpod, split-screen tablet layouts, Bitrise CI/CD.
+- [Slazh](https://apps.apple.com/us/app/slazh/id6447933375) (iOS, 2021–2023): fashion e-commerce with secure payments, Core Animation transitions and a cart that survives a dropped connection mid-checkout. Swift, Alamofire, Realm.
+- Karaweik (iOS, 2019–2020): restaurant app with menu browsing, food ordering and healthy-eating articles, with the cart kept in SQLite between sessions. Swift, URLSession, Firebase Auth. App Store listing temporarily unavailable.
+
+## Experience
+
+- Mobile Developer, Mega Z (Aug 2023 – present): architecting a four-app ERP ecosystem (HR, Kitchen, Waiter, Customer) on one shared architecture, with real-time sync over WebSocket and automated builds, tests and deployment on Bitrise. Flutter, Dart, Riverpod, ObjectBox.
+- iOS Developer, Slazh (Jun 2021 – Jul 2023): owned a production fashion e-commerce app end to end, from architecture to store release, including secure payment processing and custom Core Animation transitions. Swift, Realm.
+- Junior iOS Developer, Swan Arr Electronics (Aug 2019 – Apr 2021): contributed features across several iOS apps in an Agile team. Swift, Alamofire, Firebase Cloud Messaging.
+
+## Contact
+
+- [Email](mailto:soeminthein020@gmail.com)
+- [LinkedIn](https://linkedin.com/in/soemin-thein)
+- [GitHub](https://github.com/soemintheinsmt6)
+
+## Optional
+
+- [Portfolio source code](https://github.com/soemintheinsmt6/portfolio): React, Vite and Tailwind CSS

@@ -93,6 +93,9 @@ Notes:
 - Link previews: `public/og-image.jpg` (1200×630) is set as the Open Graph and
   Twitter card image in `index.html`. Those URLs are absolute, so update them
   if the domain changes.
+- `public/llms.txt` is a plain-Markdown summary for AI assistants
+  ([llmstxt.org](https://llmstxt.org/)). It's static, unlike the page: update
+  it when a project, role, the years of experience or availability changes.
 
 ## Environment Variables
 
