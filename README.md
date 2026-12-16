@@ -124,7 +124,8 @@ VITE_GA_ID=G-XXXXXXXXXX
 - React 19, Vite, TailwindCSS
 - framer-motion for scroll reveals
 - react-router-dom for routing
-- Instrument Serif, Geist and Geist Mono via Google Fonts
+- Instrument Serif, Geist and Geist Mono, self-hosted via Fontsource (imported
+  in `src/main.jsx`)
 
 ## Scripts
 

@@ -15,9 +15,13 @@ export default function Hero({ onNavigate }) {
     <section id="home" className="pb-3xl pt-4xl md:pb-5xl md:pt-6xl">
       <Container>
         {/* The whole hero is on screen at load, so it arrives as one cascade
-            rather than as four blocks each waiting on a scroll position. */}
+            rather than as four blocks each waiting on a scroll position. It
+            rises without fading (`fade={false}`): text that starts invisible
+            isn't counted as painted until the fade ends, so the hero would be
+            the slowest thing on the page to "load". */}
         <Stagger each={0.07}>
           <StaggerItem
+            fade={false}
             as="h1"
             className="max-w-[15ch] font-display text-display-m md:text-[64px] md:leading-[64px] lg:text-display-xl"
           >
@@ -26,13 +30,14 @@ export default function Hero({ onNavigate }) {
           </StaggerItem>
 
           <StaggerItem
+            fade={false}
             as="p"
             className="mt-xl max-w-lead text-body-m text-ink-2 md:text-body-l"
           >
             {site.intro}
           </StaggerItem>
 
-          <StaggerItem className="mt-2xl flex flex-wrap items-center gap-lg">
+          <StaggerItem fade={false} className="mt-2xl flex flex-wrap items-center gap-lg">
             <Button href="#work" onClick={go('work')}>
               See selected work
             </Button>
@@ -47,7 +52,7 @@ export default function Hero({ onNavigate }) {
             className="mt-3xl grid grid-cols-2 gap-lg border-t border-hairline pt-lg md:mt-5xl md:grid-cols-4 md:gap-xl"
           >
             {site.stats.map((stat) => (
-              <StaggerItem key={stat.label}>
+              <StaggerItem fade={false} key={stat.label}>
                 <div className="font-display text-[32px] leading-[34px] md:text-display-m">
                   {stat.value}
                 </div>

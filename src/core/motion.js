@@ -42,6 +42,20 @@ export const riseIn = {
 };
 
 /**
+ * The same rise without the fade, for the hero. It's on screen at load, and an
+ * element that starts at opacity 0 doesn't count as painted until the fade
+ * ends — which held back the hero's Largest Contentful Paint by over a second.
+ * Starting fully opaque, the text paints at once and still settles into place.
+ */
+export const riseOnly = {
+  hidden: { y: RISE },
+  visible: {
+    y: 0,
+    transition: { duration: DURATION.slow, ease: EASE_OUT },
+  },
+};
+
+/**
  * Parent that hands its children a cascade. Use only for groups small enough
  * to enter the viewport at once — a long list should let each row trigger on
  * its own scroll position instead, or the last rows animate off screen.

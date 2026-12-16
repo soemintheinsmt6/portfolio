@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion as Motion, useReducedMotion } from 'framer-motion';
-import { DURATION, EASE_OUT, RISE, VIEWPORT, riseIn, staggerParent } from '../../core/motion';
+import { DURATION, EASE_OUT, RISE, VIEWPORT, riseIn, riseOnly, staggerParent } from '../../core/motion';
 
 /**
  * Restrained scroll reveal: a short rise and fade, once.
@@ -75,8 +75,12 @@ export function Stagger({ as = 'div', each = 0.06, delay = 0, className = '', ch
   );
 }
 
-/** One step of a <Stagger>. Takes its timing from the parent. */
-export function StaggerItem({ as = 'div', className = '', children, ...rest }) {
+/**
+ * One step of a <Stagger>. Takes its timing from the parent. `fade={false}`
+ * keeps the rise but starts fully visible — for content that's on screen at
+ * load, like the hero, so it paints immediately.
+ */
+export function StaggerItem({ as = 'div', fade = true, className = '', children, ...rest }) {
   const prefersReducedMotion = useReducedMotion();
   const MotionTag = Motion[as] || Motion.div;
 
@@ -90,7 +94,7 @@ export function StaggerItem({ as = 'div', className = '', children, ...rest }) {
   }
 
   return (
-    <MotionTag className={className} variants={riseIn} {...rest}>
+    <MotionTag className={className} variants={fade ? riseIn : riseOnly} {...rest}>
       {children}
     </MotionTag>
   );
