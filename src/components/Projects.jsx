@@ -219,13 +219,18 @@ function ProjectRow({ project, index }) {
           {meta}
         </div>
 
-        <div
-          className={`col-span-full md:col-span-2 md:col-start-2 ${
-            featured ? '' : 'xl:col-span-1 xl:col-start-3 xl:row-start-1'
-          }`}
-        >
-          <Cover project={project} index={index} featured={featured} onOpen={setViewIndex} />
-        </div>
+        {featured ? (
+          // A spread's cover sits a screen below the top of its row, so the
+          // row's own reveal has long finished by the time it's reached. It
+          // carries its own, and rises as it comes into view.
+          <Reveal className="col-span-full md:col-span-2 md:col-start-2">
+            <Cover project={project} index={index} featured onOpen={setViewIndex} />
+          </Reveal>
+        ) : (
+          <div className="col-span-full md:col-span-2 md:col-start-2 xl:col-span-1 xl:col-start-3 xl:row-start-1">
+            <Cover project={project} index={index} featured={false} onOpen={setViewIndex} />
+          </div>
+        )}
       </article>
 
       {/* Present so the viewer can fade back out to the row it came from,
