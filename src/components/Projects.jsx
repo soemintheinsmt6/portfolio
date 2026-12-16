@@ -177,7 +177,7 @@ function ProjectRow({ project, index }) {
             {project.description}
           </p>
 
-          <TagRow items={project.tech} />
+          <TagRow items={project.tech} mobileLimit={3} />
 
           {screens.length > 0 || stores.length > 0 ? (
             <div className="flex flex-wrap items-center gap-x-lg gap-y-sm pt-2xs">
