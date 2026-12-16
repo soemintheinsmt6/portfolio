@@ -92,16 +92,6 @@
     background-color: color-mix(in srgb, var(--bg-canvas) 85%, transparent);
   }
 
-  /**
-   * A full-bleed band set in the opposite theme. tokens.css re-declares the
-   * semantic palette on this element, so everything inside reads its usual
-   * tokens and simply comes out inverted — ink on paper becomes paper on ink.
-   */
-  .band-inverse {
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
-  }
-
   /* Page gutter + max measure, matching the Figma layout grid. */
   .container-page {
     width: 100%;

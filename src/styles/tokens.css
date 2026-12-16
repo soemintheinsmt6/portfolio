@@ -73,8 +73,7 @@
 
 /* ---------- semantics: light (Figma collection: Color / Light) ---------- */
 :root,
-:root[data-theme='light'],
-:root[data-theme='dark'] .band-inverse {
+:root[data-theme='light'] {
   --bg-canvas: var(--paper-50);
   --bg-surface: var(--paper-0);
   --bg-raised: var(--paper-100);
@@ -100,8 +99,7 @@
 }
 
 /* ---------- semantics: dark (Figma collection: Color Dark) ---------- */
-:root[data-theme='dark'],
-:root[data-theme='light'] .band-inverse {
+:root[data-theme='dark'] {
   --bg-canvas: var(--night-900);
   --bg-surface: var(--night-800);
   --bg-raised: var(--night-700);

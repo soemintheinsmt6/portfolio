@@ -8,9 +8,9 @@ export default function About() {
   const { statement, paragraphs, facts } = site.about;
 
   return (
-    // Set in the opposite theme, edge to edge: the one place the page changes
-    // key, so the argument for how I work isn't just another chapter in the list.
-    <Section id="about" className="band-inverse">
+    // A quiet full-bleed band on the raised surface: enough to set the argument
+    // for how I work apart as its own chapter, while keeping the visitor's theme.
+    <Section id="about" className="bg-raised">
       <SectionHeader index="02" eyebrow="About" title="Approach" />
 
       <div className="grid grid-cols-1 items-start gap-2xl lg:grid-cols-2 lg:gap-4xl">
