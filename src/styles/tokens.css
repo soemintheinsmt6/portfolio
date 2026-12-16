@@ -21,6 +21,7 @@
   --ink-800: #26241e;
   --ink-700: #3a372f;
   --ink-600: #5c594e;
+  --ink-550: #6f6a5e; /* tertiary text on paper: 5.0:1, AA (ink-500 is 3.4:1) */
   --ink-500: #8a8577;
   --ink-400: #ada89a;
 
@@ -81,7 +82,7 @@
 
   --text-primary: var(--ink-900);
   --text-secondary: var(--ink-600);
-  --text-tertiary: var(--ink-500);
+  --text-tertiary: var(--ink-550);
   --text-inverse: var(--paper-50);
   --text-accent: var(--vermilion-600);
 
