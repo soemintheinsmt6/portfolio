@@ -8,7 +8,9 @@ export default function About() {
   const { statement, paragraphs, facts } = site.about;
 
   return (
-    <Section id="about">
+    // Set in the opposite theme, edge to edge: the one place the page changes
+    // key, so the argument for how I work isn't just another chapter in the list.
+    <Section id="about" className="band-inverse">
       <SectionHeader index="02" eyebrow="About" title="Approach" />
 
       <div className="grid grid-cols-1 items-start gap-2xl lg:grid-cols-2 lg:gap-4xl">

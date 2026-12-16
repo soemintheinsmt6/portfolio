@@ -43,8 +43,8 @@ const screenVariants = {
 };
 
 /**
- * Full-screen screen viewer. The project list stays typographic; screenshots
- * get real size only when asked for.
+ * Full-screen screen viewer. The project rows show their screens as a strip;
+ * this gives any one of them real size.
  *
  * The scrim is always dark regardless of theme, so text inside references the
  * primitive ramp directly rather than the semantic tokens.

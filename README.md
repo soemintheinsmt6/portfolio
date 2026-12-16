@@ -16,6 +16,9 @@ utilities.
 - **Color** — warm off-white paper, warm near-black ink, one vermilion accent
   used as a *marker* (rules, indices, hover, active nav) and never as a large
   fill.
+- **Inverse band** — `.band-inverse` sets a full-bleed section in the opposite
+  theme (About uses it); `tokens.css` re-declares the semantic palette on it,
+  so components inside need no overrides.
 - **Theming** — `data-theme="light|dark"` on `<html>`. An inline script in
   `index.html` resolves it before first paint so the page never flashes.
 
