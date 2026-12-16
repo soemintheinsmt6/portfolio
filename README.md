@@ -40,7 +40,7 @@ npm run preview
 
 ```text
 src/
-  assets/               # Project covers, screenshots and portrait
+  assets/               # Project covers, screenshots, portrait (logos/ kept, not yet used)
   components/           # Section components, in page order
     Nav.jsx
     Hero.jsx
