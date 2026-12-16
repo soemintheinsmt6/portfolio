@@ -141,17 +141,21 @@ function ProjectRow({ project, index }) {
         }`}
       >
         {/* A serif numeral, set large — the row's chapter mark. It steps aside
-            and takes the accent as the pointer arrives. */}
+            and takes the accent as the pointer arrives.
+            On a phone a spread's title (48px) outgrows its numeral (40px), so
+            top-aligned the title sat 8px low; there the two share a baseline
+            instead. From `md` the numeral is the larger and top alignment reads
+            right, as it does for the compact rows. */}
         <span
           aria-hidden="true"
           className={`font-display leading-none text-ink-3 transition-[color,transform] duration-300 group-hover:translate-x-1 group-hover:text-accent-text motion-reduce:group-hover:translate-x-0 ${
-            featured ? 'text-[40px] md:text-[80px]' : 'text-[32px] md:text-[56px]'
+            featured ? 'text-[40px] max-md:self-baseline md:text-[80px]' : 'text-[32px] md:text-[56px]'
           }`}
         >
           {String(index + 1).padStart(2, '0')}
         </span>
 
-        <div className="flex flex-col gap-md">
+        <div className={`flex flex-col gap-md ${featured ? 'max-md:self-baseline' : ''}`}>
           <div className="flex flex-col gap-xs">
             <h3
               className={
