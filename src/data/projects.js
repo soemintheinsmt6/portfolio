@@ -34,14 +34,24 @@ import msm02 from '../assets/images/msm/02.jpg';
 import msm03 from '../assets/images/msm/03.jpg';
 // Promo covers — each project's own artwork, kept at its own proportions, so
 // `width`/`height` travel with the image to reserve its space before it loads.
+// Each has a 1200px `small` copy for phones and the compact rows, where the
+// full-size file would be four times more image than the screen can show.
 import gckCover from '../assets/images/gck/cover.webp';
+import gckCoverSm from '../assets/images/gck/cover-1200.webp';
 import fzCover from '../assets/images/fightzone/cover.webp';
+import fzCoverSm from '../assets/images/fightzone/cover-1200.webp';
 import btCover from '../assets/images/breakthrough/cover.webp';
+import btCoverSm from '../assets/images/breakthrough/cover-1200.webp';
 import msmCover from '../assets/images/msm/cover.webp';
+import msmCoverSm from '../assets/images/msm/cover-1200.webp';
 import mzCover from '../assets/images/megaz/cover.webp';
+import mzCoverSm from '../assets/images/megaz/cover-1200.webp';
 import tmCover from '../assets/images/tmovies/cover.webp';
+import tmCoverSm from '../assets/images/tmovies/cover-1200.webp';
 import slCover from '../assets/images/slazh/cover.webp';
+import slCoverSm from '../assets/images/slazh/cover-1200.webp';
 import kwCover from '../assets/images/karaweik/cover.webp';
+import kwCoverSm from '../assets/images/karaweik/cover-1200.webp';
 
 // Ordered as the work reads on the page: flagship first, then by recency.
 const PROJECTS = [
@@ -57,7 +67,7 @@ const PROJECTS = [
     link: 'https://apps.apple.com/us/app/gck/id6762456506',
     appStore: 'https://apps.apple.com/us/app/gck/id6762456506',
     playStore: 'https://play.google.com/store/apps/details?id=com.trading.gck',
-    cover: { src: gckCover, width: 1920, height: 1080 },
+    cover: { src: gckCover, small: gckCoverSm, width: 1920, height: 1080 },
     screens: [gck01, gck02, gck03, gck04, gck05],
     highlights: [
       'Role-based access',
@@ -80,7 +90,7 @@ const PROJECTS = [
     appStore: 'https://apps.apple.com/us/app/fight-zone-fitness/id6803832741',
     apkPure: 'https://apkpure.com/p/com.play.fight_zone',
     // playStore: 'https://play.google.com/store/apps/details?id=com.play.fight_zone',
-    cover: { src: fzCover, width: 2400, height: 1350 },
+    cover: { src: fzCover, small: fzCoverSm, width: 2400, height: 1350 },
     screens: [fz01, fz02, fz03, fz04, fz05],
     highlights: [
       'Class & technique video library',
@@ -102,7 +112,7 @@ const PROJECTS = [
     // listing is public (it 404s until then).
     link: 'https://apps.apple.com/us/app/breakthrough-myanmar/id6814717971',
     appStore: 'https://apps.apple.com/us/app/breakthrough-myanmar/id6814717971',
-    cover: { src: btCover, width: 2400, height: 1350 },
+    cover: { src: btCover, small: btCoverSm, width: 2400, height: 1350 },
     screens: [bt01, bt02, bt03, bt04, bt05],
     highlights: [
       'Course discovery & curriculum',
@@ -128,7 +138,7 @@ const PROJECTS = [
     type: 'Windows & macOS',
     platform: 'Windows & macOS',
     year: '2025',
-    cover: { src: msmCover, width: 2400, height: 1350 },
+    cover: { src: msmCover, small: msmCoverSm, width: 2400, height: 1350 },
     screens: [msm01, msm02, msm03],
     highlights: ['Service tracking', 'PDF/Excel exports', 'Revenue analytics', 'Technician performance'],
   },
@@ -144,7 +154,7 @@ const PROJECTS = [
     link: 'https://play.google.com/store/apps/details?id=com.thebillionaire.movie_server',
     playStore: 'https://play.google.com/store/apps/details?id=com.thebillionaire.movie_server',
     testFlight: 'https://testflight.apple.com/join/uqbpmpss',
-    cover: { src: tmCover, width: 2048, height: 1000 },
+    cover: { src: tmCover, small: tmCoverSm, width: 2048, height: 1000 },
     screens: [tm01, tm02, tm03, tm04],
     highlights: ['Offline downloads', 'PiP mode', 'Multi-platform', 'Custom player controls'],
   },
@@ -167,7 +177,7 @@ const PROJECTS = [
     link: 'https://apps.apple.com/us/app/megaeasez-hr/id6758825547',
     appStore: 'https://apps.apple.com/us/app/megaeasez-hr/id6758825547',
     testFlight: 'https://testflight.apple.com/join/FBHY5gcp',
-    cover: { src: mzCover, width: 2400, height: 1350 },
+    cover: { src: mzCover, small: mzCoverSm, width: 2400, height: 1350 },
     screens: [mz01, mz02, mz03, mz04, mz05],
     highlights: ['Real-time sync', 'Multi-app system', 'Push notifications', 'Split-screen layout'],
   },
@@ -183,7 +193,7 @@ const PROJECTS = [
     link: 'https://apps.apple.com/us/app/slazh/id6447933375',
     appStore: 'https://apps.apple.com/us/app/slazh/id6447933375',
     playStore: 'https://play.google.com/store/apps/details?id=com.slazh.ecommerce',
-    cover: { src: slCover, width: 2400, height: 1054 },
+    cover: { src: slCover, small: slCoverSm, width: 2400, height: 1054 },
     screens: [sl01, sl02, sl03, sl04, sl05],
     highlights: ['Secure payments', 'Custom animations', 'Seamless product listing', 'Offline/online cart'],
   },
@@ -201,7 +211,7 @@ const PROJECTS = [
     // Uncomment both lines once the app is live again.
     // link: 'https://apps.apple.com/mm/app/karaweik/id1540412233',
     // appStore: 'https://apps.apple.com/mm/app/karaweik/id1540412233',
-    cover: { src: kwCover, width: 2400, height: 1350 },
+    cover: { src: kwCover, small: kwCoverSm, width: 2400, height: 1350 },
     highlights: [
       'Menu display & food ordering',
       'Cart persisted in SQLite',

@@ -68,6 +68,14 @@ function Cover({ project, index, featured, onOpen }) {
   const art = cover ? (
     <img
       src={cover.src}
+      // The browser picks the 1200px copy wherever it's enough — phones, and
+      // the 440px compact column — and the full file only for wide spreads.
+      srcSet={cover.small ? `${cover.small} 1200w, ${cover.src} ${cover.width}w` : undefined}
+      sizes={
+        featured
+          ? '(min-width: 768px) min(1100px, 85vw), 100vw'
+          : '(min-width: 1280px) 440px, (min-width: 768px) 85vw, 100vw'
+      }
       alt=""
       width={cover.width}
       height={cover.height}

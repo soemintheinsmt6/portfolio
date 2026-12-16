@@ -40,7 +40,7 @@ npm run preview
 
 ```text
 src/
-  assets/               # Screenshots and portrait (logos unreferenced)
+  assets/               # Project covers, screenshots and portrait
   components/           # Section components, in page order
     Nav.jsx
     Hero.jsx
@@ -86,9 +86,13 @@ public/
 
 Notes:
 - Content lives in `src/data/*` and is deep-frozen for immutability.
-- Project screenshots and the portrait are imported and rendered — screenshots
-  through the lightbox on each project row, the portrait as the plate in About.
-  Company logos in `src/assets/logos/` remain unreferenced.
+- Each project folder in `src/assets/images/` holds its cover (`cover.webp`,
+  plus a 1200px `cover-1200.webp` served to phones and compact rows via
+  `srcset`) and its screenshots, which open in the lightbox. The portrait is
+  the plate in About.
+- Link previews: `public/og-image.jpg` (1200×630) is set as the Open Graph and
+  Twitter card image in `index.html`. Those URLs are absolute, so update them
+  if the domain changes.
 
 ## Environment Variables
 
