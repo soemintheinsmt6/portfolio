@@ -22,55 +22,100 @@ const FEATURED_COUNT = 3;
 const ACTION =
   'font-mono text-mono-label font-medium uppercase text-ink-2 transition-colors duration-200 hover:text-accent-text';
 
-/**
- * The screens, shown in the row rather than behind a button. Each one opens the
- * lightbox at itself. Phone screens and desktop screens share a height, so a
- * landscape set simply runs wider — the strip scrolls sideways when it has to,
- * and on mobile it bleeds to the screen edge so the overflow reads as intended.
- */
-function ScreenStrip({ screens, title, featured, onOpen }) {
-  const height = featured ? 'h-[280px] md:h-[380px]' : 'h-[200px] md:h-[240px]';
+const FRAME =
+  'group/cover relative block w-full overflow-hidden rounded-md border border-hairline bg-raised text-left';
 
+/**
+ * Stands in for a cover that hasn't been designed yet: the same 2:1 frame a
+ * cover fills, set as a typographic plate — title in the display face, platform
+ * and year in mono, the row's numeral ghosted behind — so a row without art
+ * still reads as finished rather than broken.
+ */
+function CoverPlaceholder({ project, index, featured }) {
   return (
-    <div className="-mx-margin overflow-x-auto px-margin [scrollbar-width:none] md:mx-0 md:px-0 [&::-webkit-scrollbar]:hidden">
-      <div className="flex w-max snap-x snap-mandatory gap-sm pb-2xs pt-xs md:gap-md">
-        {screens.map((src, i) => (
-          <button
-            key={src}
-            type="button"
-            onClick={() => onOpen(i)}
-            aria-haspopup="dialog"
-            aria-label={`Open ${title} screen ${i + 1} of ${screens.length}`}
-            className="group/shot relative shrink-0 snap-start overflow-hidden rounded-md border border-hairline bg-raised transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-strong motion-reduce:hover:translate-y-0"
-          >
-            <img
-              src={src}
-              alt=""
-              loading="lazy"
-              decoding="async"
-              className={`${height} w-auto max-w-none object-cover transition-transform duration-500 group-hover/shot:scale-[1.02] motion-reduce:group-hover/shot:scale-100`}
-            />
-          </button>
-        ))}
-      </div>
+    <div className="relative flex aspect-[2/1] w-full flex-col justify-end overflow-hidden p-lg md:p-xl">
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute -bottom-[0.18em] right-md font-display leading-none text-hairline md:right-lg ${
+          featured ? 'text-[200px] md:text-[320px]' : 'text-[160px] md:text-[200px]'
+        }`}
+      >
+        {String(index + 1).padStart(2, '0')}
+      </span>
+      <span className="relative flex items-center gap-sm font-mono text-mono-label font-medium uppercase text-ink-3">
+        <span className="h-px w-lg bg-accent" aria-hidden="true" />
+        {project.platform} · {project.year}
+      </span>
+      <span
+        className={`relative mt-sm font-display text-ink-2 ${
+          featured ? 'text-display-m md:text-display-l' : 'text-heading-xl'
+        }`}
+      >
+        {project.title}
+      </span>
     </div>
   );
 }
 
 /**
+ * The cover, or its placeholder. A real cover keeps its own proportions so its
+ * artwork is never cropped. Either one opens the lightbox when there is
+ * something to show.
+ */
+function Cover({ project, index, featured, onOpen }) {
+  const { cover, screens = [] } = project;
+
+  const art = cover ? (
+    <img
+      src={cover.src}
+      alt=""
+      width={cover.width}
+      height={cover.height}
+      loading="lazy"
+      decoding="async"
+      className="h-auto w-full transition-transform duration-700 group-hover/cover:scale-[1.015] motion-reduce:group-hover/cover:scale-100"
+    />
+  ) : (
+    <CoverPlaceholder project={project} index={index} featured={featured} />
+  );
+
+  if (!cover && screens.length === 0) {
+    return <div className={FRAME}>{art}</div>;
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(0)}
+      aria-haspopup="dialog"
+      aria-label={cover ? `Open ${project.title} cover` : `Open ${project.title} screens`}
+      className={`${FRAME} transition-colors duration-300 hover:border-strong`}
+    >
+      {art}
+    </button>
+  );
+}
+
+/**
  * Figma: Project Row — numbered editorial list item.
- * A list beats a card grid here: it lets the flagship read as the flagship and
- * gives each description room to say something. The flagship rows are set as
- * spreads — serif title, taller screens — and every row carries its screens.
+ *
+ * Every row leads with a cover. The flagship rows are spreads: serif title,
+ * the cover full width beneath the copy. The rest are compact: on a wide
+ * screen the cover sits beside the copy, so the list keeps a rhythm instead of
+ * stacking eight banners; narrower, it drops beneath like a spread's.
  */
 function ProjectRow({ project, index }) {
-  const [screenIndex, setScreenIndex] = useState(null);
+  const [viewIndex, setViewIndex] = useState(null);
   const screens = project.screens || [];
+  const { cover } = project;
+  // The cover leads the lightbox set; its screens page on after it.
+  const gallery = cover ? [cover.src, ...screens] : screens;
+  const firstScreen = cover ? 1 : 0;
   const stores = STORES.filter((store) => project[store.key]);
   const featured = index < FEATURED_COUNT;
 
-  // Rendered in two places — inline under the title on mobile, in the right-hand
-  // column on desktop. Exactly one is ever visible.
+  // Rendered in two places — under the title, and in the right-hand column on
+  // tablet widths. Exactly one is ever visible.
   const meta = (
     <>
       <span className="font-mono text-mono-label font-medium">{project.platform}</span>
@@ -82,7 +127,9 @@ function ProjectRow({ project, index }) {
     <Reveal delay={rowDelay(index)}>
       <article
         className={`group grid grid-cols-[44px_1fr] items-start gap-x-md gap-y-lg border-t border-hairline md:grid-cols-[96px_1fr_220px] md:gap-x-2xl md:gap-y-xl ${
-          featured ? 'py-2xl md:py-4xl' : 'py-xl md:py-2xl'
+          featured
+            ? 'py-2xl md:py-4xl'
+            : 'py-xl md:py-2xl xl:grid-cols-[96px_1fr_440px]'
         }`}
       >
         {/* A serif numeral, set large — the row's chapter mark. It steps aside
@@ -107,9 +154,13 @@ function ProjectRow({ project, index }) {
             >
               {project.title}
             </h3>
-            {/* On mobile the meta belongs with the title; the third grid column
-                that carries it on desktop sits below everything else here. */}
-            <div className="flex flex-row items-baseline gap-sm md:hidden">{meta}</div>
+            {/* Under the title on mobile; on a wide screen a compact row gives
+                its right-hand column to the cover, so the meta comes back here. */}
+            <div
+              className={`flex flex-row items-baseline gap-sm md:hidden ${featured ? '' : 'xl:flex'}`}
+            >
+              {meta}
+            </div>
           </div>
 
           <p
@@ -120,8 +171,25 @@ function ProjectRow({ project, index }) {
 
           <TagRow items={project.tech} />
 
-          {stores.length > 0 ? (
+          {screens.length > 0 || stores.length > 0 ? (
             <div className="flex flex-wrap items-center gap-x-lg gap-y-sm pt-2xs">
+              {screens.length > 0 ? (
+                <button
+                  type="button"
+                  // Straight to the first screen — past the cover, when there is one.
+                  onClick={() => setViewIndex(firstScreen)}
+                  aria-haspopup="dialog"
+                  className={`group/screens flex items-center gap-xs ${ACTION} hover:text-ink`}
+                >
+                  {/* The rule draws itself out towards the label on hover. */}
+                  <span
+                    className="h-px w-lg bg-accent transition-[width] duration-300 group-hover/screens:w-xl"
+                    aria-hidden="true"
+                  />
+                  View {screens.length} screen{screens.length === 1 ? '' : 's'}
+                </button>
+              ) : null}
+
               {stores.map((store) => (
                 <a
                   key={store.key}
@@ -143,30 +211,33 @@ function ProjectRow({ project, index }) {
           ) : null}
         </div>
 
-        <div className="col-start-3 hidden flex-col items-end gap-xs text-right md:flex">{meta}</div>
+        <div
+          className={`col-start-3 hidden flex-col items-end gap-xs text-right md:flex ${
+            featured ? '' : 'xl:hidden'
+          }`}
+        >
+          {meta}
+        </div>
 
-        {screens.length > 0 ? (
-          <div className="col-span-full md:col-span-2 md:col-start-2">
-            <ScreenStrip
-              screens={screens}
-              title={project.title}
-              featured={featured}
-              onOpen={setScreenIndex}
-            />
-          </div>
-        ) : null}
+        <div
+          className={`col-span-full md:col-span-2 md:col-start-2 ${
+            featured ? '' : 'xl:col-span-1 xl:col-start-3 xl:row-start-1'
+          }`}
+        >
+          <Cover project={project} index={index} featured={featured} onOpen={setViewIndex} />
+        </div>
       </article>
 
       {/* Present so the viewer can fade back out to the row it came from,
           rather than being cut on close. */}
       <AnimatePresence>
-        {screenIndex !== null ? (
+        {viewIndex !== null ? (
           <Lightbox
-            images={screens}
+            images={gallery}
             title={project.title}
-            index={screenIndex}
-            onIndexChange={setScreenIndex}
-            onClose={() => setScreenIndex(null)}
+            index={viewIndex}
+            onIndexChange={setViewIndex}
+            onClose={() => setViewIndex(null)}
           />
         ) : null}
       </AnimatePresence>

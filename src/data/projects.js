@@ -32,6 +32,12 @@ import bt05 from '../assets/images/breakthrough/05.jpg';
 import msm01 from '../assets/images/msm/01.jpg';
 import msm02 from '../assets/images/msm/02.jpg';
 import msm03 from '../assets/images/msm/03.jpg';
+// Promo covers — each project's own artwork, kept at its own proportions, so
+// `width`/`height` travel with the image to reserve its space before it loads.
+import gckCover from '../assets/images/gck/cover.webp';
+import msmCover from '../assets/images/msm/cover.webp';
+import tmCover from '../assets/images/tmovies/cover.webp';
+import slCover from '../assets/images/slazh/cover.webp';
 
 // Ordered as the work reads on the page: flagship first, then by recency.
 const PROJECTS = [
@@ -47,6 +53,7 @@ const PROJECTS = [
     link: 'https://apps.apple.com/us/app/gck/id6762456506',
     appStore: 'https://apps.apple.com/us/app/gck/id6762456506',
     playStore: 'https://play.google.com/store/apps/details?id=com.trading.gck',
+    cover: { src: gckCover, width: 1920, height: 1080 },
     screens: [gck01, gck02, gck03, gck04, gck05],
     highlights: [
       'Role-based access',
@@ -115,6 +122,7 @@ const PROJECTS = [
     type: 'Windows & macOS',
     platform: 'Windows & macOS',
     year: '2025',
+    cover: { src: msmCover, width: 1536, height: 864 },
     screens: [msm01, msm02, msm03],
     highlights: ['Service tracking', 'PDF/Excel exports', 'Revenue analytics', 'Technician performance'],
   },
@@ -130,6 +138,7 @@ const PROJECTS = [
     link: 'https://play.google.com/store/apps/details?id=com.thebillionaire.movie_server',
     playStore: 'https://play.google.com/store/apps/details?id=com.thebillionaire.movie_server',
     testFlight: 'https://testflight.apple.com/join/uqbpmpss',
+    cover: { src: tmCover, width: 2048, height: 1000 },
     screens: [tm01, tm02, tm03, tm04],
     highlights: ['Offline downloads', 'PiP mode', 'Multi-platform', 'Custom player controls'],
   },
@@ -167,6 +176,7 @@ const PROJECTS = [
     link: 'https://apps.apple.com/us/app/slazh/id6447933375',
     appStore: 'https://apps.apple.com/us/app/slazh/id6447933375',
     playStore: 'https://play.google.com/store/apps/details?id=com.slazh.ecommerce',
+    cover: { src: slCover, width: 2400, height: 1054 },
     screens: [sl01, sl02, sl03, sl04, sl05],
     highlights: ['Secure payments', 'Custom animations', 'Seamless product listing', 'Offline/online cart'],
   },
