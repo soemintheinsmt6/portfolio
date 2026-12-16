@@ -18,6 +18,14 @@
   <meta name="theme-color" content="#100f0d" media="(prefers-color-scheme: dark)" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- The faces the first screen uses, fetched alongside the CSS and JS so the
+       hero paints in them rather than reflowing when they swap in. -->
+  <link rel="preload" href="/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/geist-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/geist-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/geist-mono-500.woff2" as="font" type="font/woff2" crossorigin />
   <title>Soe Min Thein — Mobile Engineer</title>
   <meta name="description"
     content="Mobile Engineer building products people keep using. Shipping iOS and Flutter apps — e-commerce, streaming and the enterprise systems that replace a company's spreadsheets." />

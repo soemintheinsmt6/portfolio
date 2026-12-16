@@ -124,8 +124,10 @@ VITE_GA_ID=G-XXXXXXXXXX
 - React 19, Vite, TailwindCSS
 - framer-motion for scroll reveals
 - react-router-dom for routing
-- Instrument Serif, Geist and Geist Mono, self-hosted via Fontsource (imported
-  in `src/main.jsx`)
+- Instrument Serif, Geist and Geist Mono, self-hosted: Latin woff2 files (from
+  Fontsource, SIL OFL) in `public/fonts/`, declared in `src/styles/fonts.css`
+  and preloaded in `index.html` for the first screen. Cached for a year via
+  `vercel.json`, so give a changed file a new name.
 
 ## Scripts
 
