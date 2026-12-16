@@ -82,14 +82,25 @@
     })();
   </script>
 
-  <!-- Google Analytics via Vite env -->
+  <!-- Google Analytics via Vite env. The gtag() queue is set up at once, so
+       nothing is lost, but the 160 KB library is fetched only after the page
+       has loaded and the browser is idle: it never competes with the page's
+       own files. Queued calls (the first page_view) are sent when it arrives. -->
   <script type="module">
     const GA_ID = import.meta.env.VITE_GA_ID;
     if (GA_ID) {
-      const s = document.createElement('script');
-      s.async = true;
-      s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
-      document.head.appendChild(s);
+      const loadGtag = () => {
+        const s = document.createElement('script');
+        s.async = true;
+        s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+        document.head.appendChild(s);
+      };
+      const whenIdle = () =>
+        'requestIdleCallback' in window
+          ? requestIdleCallback(loadGtag, { timeout: 3000 })
+          : setTimeout(loadGtag, 1);
+      if (document.readyState === 'complete') whenIdle();
+      else window.addEventListener('load', whenIdle, { once: true });
 
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); } // eslint-disable-line no-inner-declarations
