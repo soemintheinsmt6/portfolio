@@ -18,6 +18,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CertificatesPage from './components/CertificatesPage';
 import SkillsPage from './components/SkillsPage';
+import NotFoundPage from './components/NotFoundPage';
 import { DURATION, EASE_OUT } from './core/motion';
 import { GA_TRACKING_ID } from './core/config/ga';
 
@@ -174,6 +175,14 @@ function AnimatedRoutes() {
           element={
             <Page>
               <SkillsPage />
+            </Page>
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <Page>
+              <NotFoundPage />
             </Page>
           }
         />
