@@ -50,14 +50,14 @@ const SITE = {
   ],
   about: {
     statement: {
-      lead: 'Most missed deadlines are ',
-      emphasis: 'architecture decisions',
-      trail: ' made a year earlier.',
+      lead: 'AI can write the code. ',
+      emphasis: 'I own the architecture',
+      trail: ' that decides whether it lasts.',
     },
     paragraphs: [
-      'Most of my work has been enterprise mobile, where those decisions compound every sprint. So I lean on clean architecture, repository patterns and real test coverage, and I keep the code boring enough that the next person can move fast in it.',
+      'Most of my work has been enterprise mobile, where architecture decisions compound every sprint. So I lean on clean architecture, repository patterns and real test coverage, and I keep the code boring enough that the next person can move fast in it.',
       "I work across Swift, UIKit, SwiftUI and Flutter, and I've taken products the whole way — from an empty repo to CI pipelines, store review and the maintenance that follows.",
-      'More recently I have folded AI-assisted development into that workflow. It moves quickly through the mechanical work, but I read what it produces the way I would review any pull request — the architecture decisions stay mine.',
+      'More recently I have folded AI-assisted development into that workflow. It moves quickly through the mechanical work, and I read what it produces the way I would review any pull request.',
     ],
     facts: [
       { label: 'Currently', value: 'Mobile Developer at Mega Z' },
