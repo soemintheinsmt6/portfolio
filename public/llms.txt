@@ -2,6 +2,8 @@
 
 > Mobile Engineer building products people keep using. Seven years shipping iOS and Flutter apps — e-commerce, streaming, and enterprise systems that quietly replace a company's spreadsheets. Currently Mobile Developer at Mega Z. Open to full-time roles and freelance work.
 
+Approach, in Soe Min Thein's words: "AI can write the code. I own the architecture that decides whether it lasts."
+
 Most of the work is enterprise mobile, where architecture decisions compound every sprint: clean architecture, repository patterns and real test coverage, with code kept simple enough that the next person can move fast in it. Works across Swift, UIKit, SwiftUI and Flutter, and has taken products the whole way — from an empty repo to CI pipelines, store review and maintenance. Uses AI-assisted development for the mechanical work and reviews its output like any pull request; architecture decisions are never delegated to it.
 
 Focus: Flutter, iOS, ERP systems, AI-assisted development. Platforms shipped: iOS, Android, desktop (Windows and macOS) and Android TV.
