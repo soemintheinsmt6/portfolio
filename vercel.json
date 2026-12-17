@@ -1,9 +1,9 @@
 {
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [{ "type": "host", "value": "soeminthein.vercel.app" }],
-      "destination": "https://soeminthein.com/:path*",
+      "destination": "https://soeminthein.com/$1",
       "permanent": true
     }
   ],
