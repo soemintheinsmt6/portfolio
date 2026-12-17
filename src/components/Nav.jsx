@@ -84,6 +84,15 @@ export default function Nav({ activeSection, onNavigate }) {
     setScrolled(value > 8);
   });
 
+  // The wordmark takes you back to the top of the page rather than reloading
+  // it, like every other link in the bar. It stays a real link to "/", so a
+  // modified or middle click still opens the homepage in a new tab.
+  const goToTop = (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  };
+
   const goTo = (id) => {
     pendingSectionRef.current = id;
     setMenuOpen(false);
@@ -107,7 +116,7 @@ export default function Nav({ activeSection, onNavigate }) {
       <Container className="flex h-[72px] items-center justify-between gap-xl">
         {/* The wordmark is set in the display face, as the name is everywhere
             else on the page — it should outrank the nav links, not match them. */}
-        <a href="/" className="group flex items-baseline gap-sm">
+        <a href="/" onClick={goToTop} className="group flex items-baseline gap-sm">
           <span className="font-display text-heading-s">{site.name}</span>
           <span className="hidden font-mono text-mono-meta text-ink-3 transition-colors duration-200 group-hover:text-accent-text sm:inline">
             {site.role}
