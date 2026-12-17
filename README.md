@@ -94,8 +94,9 @@ Notes:
   Twitter card image in `index.html`. Those URLs are absolute, so update them
   if the domain changes.
 - Domain: the site lives at `https://soeminthein.com`. `vercel.json` sends
-  anything on the old `soeminthein.vercel.app` there with a permanent (301)
-  redirect, path included. The absolute URLs are in `index.html` (canonical,
+  anything on the old `soeminthein.vercel.app` there with a permanent (308)
+  redirect, path and query included; `www` redirects to the bare domain in
+  the Vercel dashboard. The absolute URLs are in `index.html` (canonical,
   link previews, structured data), `public/sitemap.xml`, `public/robots.txt`
   and `public/llms.txt`; the preview image prints the domain too.
 - `public/llms.txt` is a plain-Markdown summary for AI assistants
