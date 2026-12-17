@@ -8,9 +8,9 @@ Focus: Flutter, iOS, ERP systems, AI-assisted development. Platforms shipped: iO
 
 ## Portfolio
 
-- [Portfolio home](https://soeminthein.vercel.app/): selected work, approach, experience, skills and credentials
-- [Skills](https://soeminthein.vercel.app/skills): languages, frameworks, tools and practices
-- [Certifications](https://soeminthein.vercel.app/certificates): all certifications, filterable by category
+- [Portfolio home](https://soeminthein.com/): selected work, approach, experience, skills and credentials
+- [Skills](https://soeminthein.com/skills): languages, frameworks, tools and practices
+- [Certifications](https://soeminthein.com/certificates): all certifications, filterable by category
 
 ## Projects
 

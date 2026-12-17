@@ -93,6 +93,11 @@ Notes:
 - Link previews: `public/og-image.jpg` (1200×630) is set as the Open Graph and
   Twitter card image in `index.html`. Those URLs are absolute, so update them
   if the domain changes.
+- Domain: the site lives at `https://soeminthein.com`. `vercel.json` sends
+  anything on the old `soeminthein.vercel.app` there with a permanent (301)
+  redirect, path included. The absolute URLs are in `index.html` (canonical,
+  link previews, structured data), `public/sitemap.xml`, `public/robots.txt`
+  and `public/llms.txt`; the preview image prints the domain too.
 - `public/llms.txt` is a plain-Markdown summary for AI assistants
   ([llmstxt.org](https://llmstxt.org/)). It's static, unlike the page: update
   it when a project, role, the years of experience or availability changes.
